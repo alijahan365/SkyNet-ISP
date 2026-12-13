@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Google Global Cache (GGC) Local CDN Server</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background-color: #f8fafc; color: #202124; margin: 0; padding: 16px; }
+  a { color: #1a73e8; text-decoration: none; font-weight: bold; }
+  a:hover { text-decoration: underline; }
+  h2 { font-size: 14px; color: #174ea6; margin: 16px 0 6px 0; padding-bottom: 4px; border-bottom: 1px solid #d2e3fc; }
+  p { font-size: 12px; color: #3c4043; line-height: 1.5; margin: 4px 0; }
+  th { font-size: 11px; text-align: left; }
+  td { font-size: 11px; }
+  .mono { font-family: "Courier New", Courier, monospace; background-color: #e8f0fe; color: #1967d2; padding: 1px 4px; }
+</style>
+</head>
+<body bgcolor="#f8fafc" text="#202124">
+
+<table width="940" align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <!-- Multi-Color Google Edge Top Bar -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="25%" height="4" bgcolor="#4285f4"></td>
+          <td width="25%" height="4" bgcolor="#ea4335"></td>
+          <td width="25%" height="4" bgcolor="#fbbc05"></td>
+          <td width="25%" height="4" bgcolor="#34a853"></td>
+        </tr>
+      </table>
+
+      <!-- Clean White Material Header -->
+      <table width="100%" border="0" cellpadding="14" cellspacing="0" bgcolor="#ffffff" style="border-left: 1px solid #dadce0; border-right: 1px solid #dadce0; border-bottom: 1px solid #dadce0;">
+        <tr>
+          <td width="65%" valign="middle">
+            <div style="font-size: 11px; color: #5f6368; font-weight: bold;">ON-NET EDGE CONTENT DELIVERY NODE &bull; CLUSTER DAC-SKYNET-01</div>
+            <div style="font-size: 20px; font-weight: bold; color: #1a73e8; margin-top: 3px;">Google Global Cache (GGC) &mdash; SkyNet CDN Appliance</div>
+          </td>
+          <td width="35%" align="right" valign="middle" style="font-size: 11px; color: #3c4043;">
+            <div><b>Host IP:</b> <span class="mono">198.51.100.12/27</span></div>
+            <div><b>DNS Name:</b> ggc.skynet.isp</div>
+            <div><b>Node Health:</b> <font color="#137333"><b>SERVING / LOW LATENCY</b></font></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Navigation Strip -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" bgcolor="#f1f3f4" style="border-left: 1px solid #dadce0; border-right: 1px solid #dadce0; border-bottom: 2px solid #1a73e8;">
+        <tr>
+          <td style="font-size: 12px;">
+            <a href="http://noc.skynet.isp">NOC Dashboard</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://bdix.skynet.isp">BDIX Cache Portal</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://ggc.skynet.isp" style="color: #174ea6; background-color: #d2e3fc; padding: 4px 10px; border: 1px solid #8ab4f8;">Google Global Cache</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://cloud.internet.org">Public Internet Portal</a>
+          </td>
+          <td align="right" style="font-size: 11px; color: #5f6368;">
+            AS Edge Peering: <b>BDIX-Cloud-R6</b>
+          </td>
+        </tr>
+      </table>
+
+      <br>
+
+      <!-- 3 Clean White Infrastructure Cards -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="6">
+        <tr>
+          <td width="33%" bgcolor="#ffffff" valign="top" style="border: 1px solid #dadce0; border-left: 4px solid #1a73e8; padding: 10px;">
+            <div style="font-size: 10px; color: #5f6368; font-weight: bold;">LOCAL CACHE OFFLOAD</div>
+            <div style="font-size: 16px; color: #1a73e8; font-weight: bold; margin: 4px 0;">8.4 Gbps Served</div>
+            <div style="font-size: 11px; color: #3c4043;">High-speed NVMe shard replication via Core</div>
+          </td>
+          <td width="34%" bgcolor="#ffffff" valign="top" style="border: 1px solid #dadce0; border-left: 4px solid #137333; padding: 10px;">
+            <div style="font-size: 10px; color: #5f6368; font-weight: bold;">STORAGE CLUSTER POOL</div>
+            <div style="font-size: 16px; color: #137333; font-weight: bold; margin: 4px 0;">38 TB NVMe Tier</div>
+            <div style="font-size: 11px; color: #3c4043;">YouTube 4K, Play Store &amp; Drive objects</div>
+          </td>
+          <td width="33%" bgcolor="#ffffff" valign="top" style="border: 1px solid #dadce0; border-left: 4px solid #e37400; padding: 10px;">
+            <div style="font-size: 10px; color: #5f6368; font-weight: bold;">EDGE PAT PEERING VIP</div>
+            <div style="font-size: 16px; color: #b06000; font-weight: bold; margin: 4px 0;">198.51.100.12</div>
+            <div style="font-size: 11px; color: #3c4043;">Served behind NAT IP 203.0.113.1</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Section 1: GGC Content Shards -->
+      <h2>1. Active On-Net Google Content Shards &amp; Peering Nodes</h2>
+      <table width="100%" border="1" bordercolor="#dadce0" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#e8f0fe" style="color: #174ea6;">
+          <th>Google Application Service</th>
+          <th>Edge Shard ID</th>
+          <th>DNS Resolution Target</th>
+          <th>Peak Edge Offload</th>
+          <th>Node Status</th>
+        </tr>
+        <tr>
+          <td><b>YouTube Adaptive Video (1080p / 4K)</b></td>
+          <td>GGC-DAC-YT01</td>
+          <td><span class="mono">ggc.skynet.isp -&gt; 198.51.100.12</span></td>
+          <td><b>5.2 Gbps Local Cache</b></td>
+          <td><font color="#137333"><b>STREAMING</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Google Play App Store &amp; OS Updates</b></td>
+          <td>GGC-DAC-GP02</td>
+          <td>Core-DNS-SRV (<span class="mono">10.10.104.11</span>)</td>
+          <td><b>1.9 Gbps Local Cache</b></td>
+          <td><font color="#137333"><b>ONLINE</b></font></td>
+        </tr>
+        <tr>
+          <td><b>Google Workspace &amp; Classroom Media</b></td>
+          <td>GGC-DAC-GW03</td>
+          <td>Translated via Edge PAT (<span class="mono">203.0.113.1</span>)</td>
+          <td><b>850 Mbps Local Cache</b></td>
+          <td><font color="#137333"><b>ACTIVE</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Chrome Component &amp; Security Patch CDN</b></td>
+          <td>GGC-DAC-CR04</td>
+          <td>BDIX-Cloud-R6 (<span class="mono">198.51.100.1</span>)</td>
+          <td><b>450 Mbps Local Cache</b></td>
+          <td><font color="#137333"><b>ONLINE</b></font></td>
+        </tr>
+      </table>
+
+      <!-- Section 2: Subscriber Reachability & Policy -->
+      <h2>2. Subscriber Segment Reachability &amp; DNS Resolution Flow</h2>
+      <table width="100%" border="1" bordercolor="#dadce0" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#f1f3f4" style="color: #202124;">
+          <th>Subscriber Tier</th>
+          <th>Source Subnet</th>
+          <th>DNS &amp; PAT Path</th>
+          <th>Access Verification</th>
+        </tr>
+        <tr>
+          <td><b>Banani HQ Admin &amp; NOC</b></td>
+          <td>10.10.0.0/21 &amp; 10.10.96.0/22</td>
+          <td>DHCP DNS (.104.11) -&gt; PAT 203.0.113.1</td>
+          <td><font color="#137333"><b>PERMITTED (Full Speed)</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Banani HQ Guest Wi-Fi (VLAN 30)</b></td>
+          <td>10.10.100.0/22</td>
+          <td>GUEST-ISOLATION permits DNS (.104.11) + Public Any</td>
+          <td><font color="#137333"><b>PERMITTED (External Only)</b></font></td>
+        </tr>
+        <tr>
+          <td><b>7 Divisional POPs &amp; /24 Sub-Branches</b></td>
+          <td>10.10.16.0/20 .. 10.10.86.0/24</td>
+          <td>Core-R1 Redistribution -&gt; Edge PAT -&gt; GGC-CDN-SRV</td>
+          <td><font color="#137333"><b>PERMITTED (All Divisions)</b></font></td>
+        </tr>
+      </table>
+
+      <!-- Footer -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" style="margin-top: 10px; border-top: 1px solid #dadce0;">
+        <tr>
+          <td style="font-size: 11px; color: #5f6368;" align="center">
+            Google Global Cache Cluster (198.51.100.12) &bull; Peered on BDIX-Cloud-R6 &bull; SkyNet ISP Bangladesh
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

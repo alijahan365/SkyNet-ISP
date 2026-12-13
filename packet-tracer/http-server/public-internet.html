@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Global Public Internet Portal - cloud.internet.org</title>
+<style>
+  body { font-family: Tahoma, Arial, Helvetica, sans-serif; background-color: #f4f5f7; color: #172b4d; margin: 0; padding: 16px; }
+  a { color: #0052cc; text-decoration: none; font-weight: bold; }
+  a:hover { text-decoration: underline; }
+  h2 { font-size: 14px; color: #172b4d; margin: 16px 0 6px 0; padding-bottom: 4px; border-bottom: 2px solid #dfe1e6; }
+  p { font-size: 12px; color: #42526e; line-height: 1.5; margin: 4px 0; }
+  th { font-size: 11px; text-align: left; }
+  td { font-size: 11px; }
+  .code { font-family: "Courier New", Courier, monospace; background-color: #ebecf0; color: #172b4d; padding: 1px 4px; }
+</style>
+</head>
+<body bgcolor="#f4f5f7" text="#172b4d">
+
+<table width="940" align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <!-- Public Internet Border Utility Header -->
+      <table width="100%" border="0" cellpadding="14" cellspacing="0" bgcolor="#1d2432" style="border-bottom: 4px solid #d97706;">
+        <tr>
+          <td width="65%" valign="middle" style="color: #ffffff;">
+            <div style="font-size: 11px; color: #fbbf24; font-weight: bold;">EXTERNAL PUBLIC INTERNET ENDPOINT &bull; AS-TRANSIT CLOUD</div>
+            <div style="font-size: 20px; font-weight: bold; color: #ffffff; margin-top: 3px;">Global Internet Verification Portal (cloud.internet.org)</div>
+          </td>
+          <td width="35%" align="right" valign="middle" style="font-size: 11px; color: #e2e8f0;">
+            <div><b>Public Server IP:</b> <font color="#fbbf24"><b>198.51.100.10/27</b></font></div>
+            <div><b>ISP Border Gateway:</b> Edge-ISP-R5 (203.0.113.1)</div>
+            <div><b>Connectivity:</b> <font color="#4ade80"><b>NAT / PAT REACHABLE</b></font></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Navigation Strip -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" bgcolor="#ffffff" style="border-left: 1px solid #dfe1e6; border-right: 1px solid #dfe1e6; border-bottom: 1px solid #dfe1e6;">
+        <tr>
+          <td style="font-size: 12px;">
+            <a href="http://noc.skynet.isp">NOC Operations</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://bdix.skynet.isp">BDIX Cache Portal</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://ggc.skynet.isp">Google Global Cache</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://cloud.internet.org" style="color: #92400e; background-color: #fef3c7; padding: 4px 10px; border: 1px solid #f59e0b;">Public Internet Check</a>
+          </td>
+          <td align="right" style="font-size: 11px; color: #5e6c84;">
+            Upstream Subnet: <b>198.51.100.0/27</b>
+          </td>
+        </tr>
+      </table>
+
+      <br>
+
+      <!-- Reachability Notice Box -->
+      <table width="100%" border="1" bordercolor="#a7f3d0" cellpadding="10" cellspacing="0" bgcolor="#ecfdf5" style="border-collapse: collapse;">
+        <tr>
+          <td>
+            <div style="font-size: 13px; color: #065f46; font-weight: bold;">Connection Verified: Private IP Successfully Translated via Edge PAT (NAT Overload)</div>
+            <p style="color: #064e3b;">Your request originated from inside SkyNet ISP's private RFC 1918 block (<span class="code">10.10.0.0/16</span>), traversed the multi-protocol core backbone, and exited <b>Edge-ISP-R5</b> using the single public IPv4 address <span class="code">203.0.113.1</span> to reach <b>Public-Web-SRV</b> (<span class="code">198.51.100.10</span>).</p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Section 1: Hop-by-Hop Packet & NAT Translation Trace -->
+      <h2>1. End-to-End Packet &amp; PAT Translation Path</h2>
+      <table width="100%" border="1" bordercolor="#dfe1e6" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#ebecf0" style="color: #172b4d;">
+          <th>Hop</th>
+          <th>Network Node</th>
+          <th>Ingress -&gt; Egress Addressing</th>
+          <th>Protocol / Translation Rule</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td><b>1</b></td>
+          <td>Client PC / Laptop</td>
+          <td><span class="code">10.10.x.y</span> (Central DHCP) -&gt; <span class="code">.1</span></td>
+          <td>DNS Query <span class="code">cloud.internet.org</span> -&gt; <span class="code">10.10.104.11</span></td>
+          <td><font color="#006644"><b>RESOLVED</b></font></td>
+        </tr>
+        <tr bgcolor="#fafbfc">
+          <td><b>2</b></td>
+          <td>Regional POP -&gt; Core-R1</td>
+          <td><span class="code">OSPF / EIGRP / RIPv2</span> -&gt; <span class="code">10.10.250.14</span></td>
+          <td>Core-R1 advertises default route (<span class="code">default-information originate</span>)</td>
+          <td><font color="#006644"><b>FORWARDED</b></font></td>
+        </tr>
+        <tr>
+          <td><b>3</b></td>
+          <td><b>Edge-ISP-R5 (IIG Border)</b></td>
+          <td>Inside <span class="code">10.10.x.y</span> -&gt; Outside <span class="code">203.0.113.1:&lt;port&gt;</span></td>
+          <td><span class="code">ip nat inside source list 10 interface G0/0 overload</span></td>
+          <td><font color="#006644"><b>TRANSLATED</b></font></td>
+        </tr>
+        <tr bgcolor="#fafbfc">
+          <td><b>4</b></td>
+          <td>BDIX-Cloud-R6</td>
+          <td><span class="code">203.0.113.2</span> -&gt; <span class="code">198.51.100.10</span></td>
+          <td>Public WAN routing &amp; return route to <span class="code">203.0.113.1</span></td>
+          <td><font color="#006644"><b>DELIVERED</b></font></td>
+        </tr>
+      </table>
+
+      <!-- Section 2: Security ACL & Public Subnet Hosts -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top: 8px;">
+        <tr>
+          <td width="54%" valign="top" style="padding-right: 10px;">
+            <h2>2. Guest Isolation Security Verification</h2>
+            <table width="100%" border="1" bordercolor="#dfe1e6" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#ebecf0"><th>Test Scenario from HQ-Guest-PC1 (VLAN 30)</th><th>Expected ACL Result</th></tr>
+              <tr><td>Browse <a href="http://cloud.internet.org">http://cloud.internet.org</a></td><td><font color="#006644"><b>PERMITTED (Loads)</b></font></td></tr>
+              <tr bgcolor="#fafbfc"><td>Resolve DNS via <span class="code">10.10.104.11</span></td><td><font color="#006644"><b>PERMITTED (UDP/TCP 53)</b></font></td></tr>
+              <tr><td>Ping NOC <span class="code">10.10.104.10</span> / Admin <span class="code">10.10.0.x</span></td><td><font color="#de350b"><b>DENIED (GUEST-ISOLATION)</b></font></td></tr>
+            </table>
+          </td>
+          <td width="46%" valign="top">
+            <h2>3. Public Cloud Hosts (198.51.100.0/27)</h2>
+            <table width="100%" border="1" bordercolor="#dfe1e6" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#ebecf0"><th>Public Node</th><th>IP Address</th><th>Role</th></tr>
+              <tr><td><b>BDIX-Cloud-R6</b></td><td>198.51.100.1</td><td>Public Gateway</td></tr>
+              <tr bgcolor="#fafbfc"><td><b>Public-Web-SRV</b></td><td>198.51.100.10</td><td>cloud.internet.org</td></tr>
+              <tr><td><b>BDIX-Cache-SRV</b></td><td>198.51.100.11</td><td>bdix.skynet.isp</td></tr>
+              <tr bgcolor="#fafbfc"><td><b>GGC-CDN-SRV</b></td><td>198.51.100.12</td><td>ggc.skynet.isp</td></tr>
+              <tr><td><b>External-User-PC1/2</b></td><td>.100.20 / .21</td><td>External Test Hosts</td></tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Footer -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" style="margin-top: 10px; border-top: 1px solid #dfe1e6;">
+        <tr>
+          <td style="font-size: 11px; color: #5e6c84;" align="center">
+            Verify live PAT translations on <b>Edge-ISP-R5</b> CLI: <span class="code">show ip nat translations</span> &bull; <span class="code">show ip nat statistics</span>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

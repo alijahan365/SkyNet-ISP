@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BDIX Exchange Peering &amp; Mirror Portal - bdix.skynet.isp</title>
+<style>
+  body { font-family: Verdana, Arial, Helvetica, sans-serif; background-color: #f0f5f2; color: #1a2e25; margin: 0; padding: 16px; }
+  a { color: #047857; text-decoration: none; font-weight: bold; }
+  a:hover { text-decoration: underline; }
+  h2 { font-size: 14px; color: #064e3b; margin: 16px 0 6px 0; padding-bottom: 4px; border-bottom: 2px solid #a7f3d0; }
+  p { font-size: 12px; color: #334e43; line-height: 1.5; margin: 4px 0; }
+  th { font-size: 11px; text-align: left; }
+  td { font-size: 11px; }
+  .mono { font-family: "Courier New", Courier, monospace; background-color: #ecfdf5; color: #065f46; padding: 1px 4px; }
+</style>
+</head>
+<body bgcolor="#f0f5f2" text="#1a2e25">
+
+<table width="940" align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <!-- BDIX Peering Exchange Banner -->
+      <table width="100%" border="0" cellpadding="14" cellspacing="0" bgcolor="#064e3b" style="border: 1px solid #022c22;">
+        <tr>
+          <td width="64%" valign="middle" style="color: #ffffff;">
+            <div style="font-size: 11px; color: #6ee7b7; font-weight: bold;">BANGLADESH INTERNET EXCHANGE (BDIX) &bull; DOMESTIC PEERING NODE</div>
+            <div style="font-size: 20px; font-weight: bold; color: #ffffff; margin-top: 3px;">SkyNet BDIX Local Cache &amp; Mirror Repository</div>
+          </td>
+          <td width="36%" align="right" valign="middle" style="font-size: 11px; color: #d1fae5;">
+            <div><b>Server:</b> BDIX-Cache-SRV (<span style="color: #fde047;">198.51.100.11</span>)</div>
+            <div><b>Upstream Router:</b> BDIX-Cloud-R6 (.100.1)</div>
+            <div><b>Peering Port:</b> 10G Domestic Fiber IX</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Navigation Bar -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" bgcolor="#ffffff" style="border-left: 1px solid #bbf7d0; border-right: 1px solid #bbf7d0; border-bottom: 2px solid #059669;">
+        <tr>
+          <td style="font-size: 12px;">
+            <a href="http://noc.skynet.isp">NOC Dashboard</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://bdix.skynet.isp" style="color: #064e3b; background-color: #d1fae5; padding: 4px 10px; border: 1px solid #34d399;">BDIX Cache Portal</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://ggc.skynet.isp">Google Global Cache</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://cloud.internet.org">Public Internet Portal</a>
+          </td>
+          <td align="right" style="font-size: 11px; color: #047857;">
+            DNS: <b>bdix.skynet.isp</b>
+          </td>
+        </tr>
+      </table>
+
+      <br>
+
+      <!-- Two-Column Peering Identity & Architecture Info -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="52%" valign="top" style="padding-right: 10px;">
+            <table width="100%" border="1" bordercolor="#a7f3d0" cellpadding="10" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#ecfdf5"><th style="color: #064e3b; font-size: 12px;">Domestic Exchange Node Specifications</th></tr>
+              <tr>
+                <td>
+                  <p><b>Exchange Role:</b> On-net domestic content peering for all 7 administrative divisions without consuming paid international submarine bandwidth.</p>
+                  <p><b>Interface Block:</b> <span class="mono">198.51.100.0/27</span> (Host IP <span class="mono">198.51.100.11</span>)</p>
+                  <p><b>PAT Translation Edge:</b> <span class="mono">Edge-ISP-R5 G0/0 (203.0.113.1)</span></p>
+                  <p><b>Internal DNS Server:</b> <span class="mono">Core-DNS-SRV (10.10.104.11)</span></p>
+                </td>
+              </tr>
+            </table>
+          </td>
+          <td width="48%" valign="top">
+            <table width="100%" border="1" bordercolor="#a7f3d0" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#ecfdf5"><th colspan="2" style="color: #064e3b; font-size: 12px;">BDIX Link &amp; Capacity Telemetry</th></tr>
+              <tr><td width="55%"><b>Aggregate IX Link Speed</b></td><td><b>10 Gbps Full Duplex</b></td></tr>
+              <tr bgcolor="#f8fafc"><td><b>Domestic Average RTT</b></td><td><font color="#059669"><b>1.2 ms (Local Fiber)</b></font></td></tr>
+              <tr><td><b>Registered Cache Mirrors</b></td><td><b>6 Active Repositories</b></td></tr>
+              <tr bgcolor="#f8fafc"><td><b>Subscriber Access Policy</b></td><td>Corporate, POP, CPE &amp; Guest Allowed</td></tr>
+              <tr><td><b>IX Peering Status</b></td><td><font color="#059669"><b>ESTABLISHED / ONLINE</b></font></td></tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Section 1: Hosted Mirror Repositories -->
+      <h2>1. Active Domestic Mirror &amp; Media Repositories</h2>
+      <table width="100%" border="1" bordercolor="#bbf7d0" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#065f46" style="color: #ffffff;">
+          <th>Repository / Mirror Name</th>
+          <th>Service Endpoint</th>
+          <th>Hosted Content</th>
+          <th>Provisioned Bandwidth</th>
+          <th>State</th>
+        </tr>
+        <tr>
+          <td><b>SkyNet OS &amp; Linux Mirror</b></td>
+          <td><span class="mono">ftp.bdix.skynet.isp</span></td>
+          <td>Ubuntu, Debian, Rocky Linux &amp; ISO Archives</td>
+          <td><b>10 Gbps Unmetered</b></td>
+          <td><font color="#059669"><b>SYNCED</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>BdREN Academic Repository</b></td>
+          <td><span class="mono">edu.bdix.skynet.isp</span></td>
+          <td>University Courseware, Research Datasets &amp; Labs</td>
+          <td><b>4 Gbps Dedicated</b></td>
+          <td><font color="#059669"><b>ONLINE</b></font></td>
+        </tr>
+        <tr>
+          <td><b>National Live OTT &amp; Sports</b></td>
+          <td><span class="mono">stream.bdix.skynet.isp</span></td>
+          <td>HLS Adaptive Domestic HD TV &amp; Cricket Streams</td>
+          <td><b>6 Gbps Multicast</b></td>
+          <td><font color="#059669"><b>STREAMING</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Open-Source Package Registry</b></td>
+          <td><span class="mono">pkg.bdix.skynet.isp</span></td>
+          <td>PyPI, npm, Docker Hub &amp; CRAN Domestic Cache</td>
+          <td><b>5 Gbps Burst</b></td>
+          <td><font color="#059669"><b>ONLINE</b></font></td>
+        </tr>
+        <tr>
+          <td><b>Cisco Lab &amp; Firmware Vault</b></td>
+          <td><span class="mono">repo.bdix.skynet.isp</span></td>
+          <td>TFTP/HTTP Firmware &amp; Internal Engineering Docs</td>
+          <td><b>2 Gbps Priority</b></td>
+          <td><font color="#059669"><b>ACTIVE</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>BDIX Local Gaming CDN</b></td>
+          <td><span class="mono">cdn.bdix.skynet.isp</span></td>
+          <td>Low-Latency Domestic Patch &amp; Asset Cache</td>
+          <td><b>10 Gbps Shared IX</b></td>
+          <td><font color="#059669"><b>ONLINE</b></font></td>
+        </tr>
+      </table>
+
+      <!-- Section 2: Regional POP Peering Routes -->
+      <h2>2. Divisional Subscriber Routing Paths to BDIX (via Edge PAT 203.0.113.1)</h2>
+      <table width="100%" border="1" bordercolor="#bbf7d0" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#ecfdf5" style="color: #064e3b;">
+          <th>Subscriber Origin Block</th>
+          <th>Gateway POP</th>
+          <th>Transit Routing Path to BDIX</th>
+          <th>Est. Hops</th>
+          <th>Access State</th>
+        </tr>
+        <tr><td>10.10.0.0/21 &amp; 10.10.96.0/22</td><td>HQ-R2 (Banani)</td><td>OSPF A0 -&gt; Core-R1 -&gt; Edge PAT -&gt; BDIX-Cloud-R6</td><td>3 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+        <tr bgcolor="#f8fafc"><td>10.10.16.0/20 &amp; Gazipur .80.0/24</td><td>Dhaka-Uttara-R3</td><td>RIPv2 -&gt; Core-R1 -&gt; Edge PAT -&gt; BDIX-Cloud-R6</td><td>3 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+        <tr><td>10.10.32.0/20 &amp; CTG Port .81.0/24</td><td>Chattogram-R4</td><td>EIGRP 100 -&gt; Core-R1 (or L5 Backup) -&gt; Edge PAT</td><td>3 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+        <tr bgcolor="#f8fafc"><td>10.10.48.0/21 &amp; 10.10.56.0/21</td><td>Sylhet &amp; Rajshahi</td><td>OSPF A0 -&gt; HQ-R2 -&gt; Core-R1 -&gt; Edge PAT -&gt; BDIX</td><td>4 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+        <tr><td>10.10.64.0/21 &amp; 10.10.72.0/22</td><td>Khulna &amp; Barishal</td><td>EIGRP 100 -&gt; Chattogram-R4 -&gt; Core-R1 -&gt; Edge PAT</td><td>4-5 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+        <tr bgcolor="#f8fafc"><td>10.10.76.0/22 &amp; Dinajpur .86.0/24</td><td>Rangpur-POP-R11</td><td>RIPv2 -&gt; Dhaka-Uttara-R3 -&gt; Core-R1 -&gt; Edge PAT</td><td>4 Hops</td><td><font color="#059669"><b>DIRECT IX</b></font></td></tr>
+      </table>
+
+      <!-- Footer Diagnostics -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" style="margin-top: 10px; border-top: 1px solid #bbf7d0;">
+        <tr>
+          <td style="font-size: 11px; color: #047857;" align="center">
+            CLI Verification: <span class="mono">ping bdix.skynet.isp</span> | <span class="mono">tracert 198.51.100.11</span> | Managed by BDIX-Cloud-R6 Peering Team
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
