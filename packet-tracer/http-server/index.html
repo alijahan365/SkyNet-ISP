@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SkyNet ISP - National NOC Operations Portal</title>
+<style>
+  body { font-family: Tahoma, Arial, Helvetica, sans-serif; background-color: #eef2f6; color: #1e293b; margin: 0; padding: 16px; }
+  a { color: #0369a1; text-decoration: none; font-weight: bold; }
+  a:hover { text-decoration: underline; }
+  h2 { font-size: 14px; color: #0f294a; margin: 16px 0 6px 0; padding-bottom: 4px; border-bottom: 2px solid #cbd5e1; }
+  p { margin: 4px 0; font-size: 12px; line-height: 1.5; color: #334155; }
+  th { font-size: 11px; text-align: left; }
+  td { font-size: 11px; }
+  .code { font-family: "Courier New", Courier, monospace; background-color: #f1f5f9; padding: 1px 4px; color: #0f172a; }
+</style>
+</head>
+<body bgcolor="#eef2f6" text="#1e293b">
+
+<table width="940" align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td>
+      <!-- Corporate NOC Header Bar -->
+      <table width="100%" border="0" cellpadding="14" cellspacing="0" bgcolor="#0f294a" style="border: 1px solid #091b33;">
+        <tr>
+          <td width="65%" valign="middle" style="color: #ffffff;">
+            <div style="font-size: 11px; color: #93c5fd; font-weight: bold;">SKYNET COMMUNICATIONS LTD. &bull; DHAKA MOTIJEEL IX CORE</div>
+            <div style="font-size: 20px; font-weight: bold; color: #ffffff; margin-top: 3px;">National Network Operations Center (NOC)</div>
+          </td>
+          <td width="35%" align="right" valign="middle" style="color: #cbd5e1; font-size: 11px;">
+            <div><b>Portal VIP:</b> 10.10.104.10 (noc.skynet.isp)</div>
+            <div><b>DNS:</b> 10.10.104.11 &bull; <b>DHCP:</b> 10.10.104.12</div>
+            <div><b>Status:</b> <font color="#4ade80"><b>ALL BACKBONE NODES UP</b></font></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Clean Corporate Navigation Strip -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" bgcolor="#ffffff" style="border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 2px solid #0369a1;">
+        <tr>
+          <td style="font-size: 12px;">
+            <a href="http://noc.skynet.isp" style="color: #0f294a; background-color: #e0f2fe; padding: 4px 10px; border: 1px solid #7dd3fc;">NOC Operations</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://bdix.skynet.isp">BDIX Cache Portal (.100.11)</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://ggc.skynet.isp">Google Global Cache (.100.12)</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="http://cloud.internet.org">Public Internet PAT Check (.100.10)</a>
+          </td>
+          <td align="right" style="font-size: 11px; color: #64748b;">
+            Supernet: <b>10.10.0.0/16</b>
+          </td>
+        </tr>
+      </table>
+
+      <br>
+
+      <!-- Executive Operations Summary Table -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="6">
+        <tr>
+          <td width="25%" bgcolor="#ffffff" valign="top" style="border: 1px solid #cbd5e1; border-top: 3px solid #0284c7; padding: 10px;">
+            <div style="font-size: 10px; color: #64748b; font-weight: bold;">IP ADDRESS ARCHITECTURE</div>
+            <div style="font-size: 16px; color: #0f294a; font-weight: bold; margin: 4px 0;">10.10.0.0/16</div>
+            <div style="font-size: 11px; color: #0369a1;">29 Zero-Overlap VLSM Blocks</div>
+          </td>
+          <td width="25%" bgcolor="#ffffff" valign="top" style="border: 1px solid #cbd5e1; border-top: 3px solid #059669; padding: 10px;">
+            <div style="font-size: 10px; color: #64748b; font-weight: bold;">NATIONAL FOOTPRINT</div>
+            <div style="font-size: 16px; color: #0f294a; font-weight: bold; margin: 4px 0;">7 Divisions + HQ</div>
+            <div style="font-size: 11px; color: #047857;">7 /24 Sub-Branches + Wi-Fi CPE</div>
+          </td>
+          <td width="25%" bgcolor="#ffffff" valign="top" style="border: 1px solid #cbd5e1; border-top: 3px solid #d97706; padding: 10px;">
+            <div style="font-size: 10px; color: #64748b; font-weight: bold;">IIG EDGE NAT OVERLOAD</div>
+            <div style="font-size: 16px; color: #0f294a; font-weight: bold; margin: 4px 0;">203.0.113.1</div>
+            <div style="font-size: 11px; color: #b45309;">ACL 10 PAT on Edge-ISP-R5</div>
+          </td>
+          <td width="25%" bgcolor="#ffffff" valign="top" style="border: 1px solid #cbd5e1; border-top: 3px solid #4f46e5; padding: 10px;">
+            <div style="font-size: 10px; color: #64748b; font-weight: bold;">CENTRAL RELAY SERVICES</div>
+            <div style="font-size: 16px; color: #0f294a; font-weight: bold; margin: 4px 0;">18 DHCP Pools</div>
+            <div style="font-size: 11px; color: #4338ca;">ip helper-address 10.10.104.12</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Section 1: Data Center & Security Inventory -->
+      <h2>1. Tier 1 Core Data Center &amp; Edge Gateway Services (10.10.104.0/24)</h2>
+      <table width="100%" border="1" bordercolor="#cbd5e1" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#e2e8f0" style="color: #0f294a;">
+          <th>Host / Appliance</th>
+          <th>IPv4 Address</th>
+          <th>Default Gateway</th>
+          <th>Operational Role &amp; Security Policy</th>
+          <th>State</th>
+        </tr>
+        <tr>
+          <td><b>Core-R1</b></td>
+          <td><span class="code">10.10.104.1</span></td>
+          <td>Static Default -&gt; .250.14</td>
+          <td>Motijheel IX Core (RID 1.1.1.1) &bull; Two-Way OSPF/RIPv2/EIGRP Redistribution &amp; VTY ACL 20</td>
+          <td><font color="#15803d"><b>ACTIVE</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>NOC-Web-SRV</b></td>
+          <td><span class="code">10.10.104.10</span></td>
+          <td>10.10.104.1</td>
+          <td>Internal NOC Operations Web Portal (<a href="http://noc.skynet.isp">noc.skynet.isp</a>)</td>
+          <td><font color="#15803d"><b>ONLINE</b></font></td>
+        </tr>
+        <tr>
+          <td><b>Core-DNS-SRV</b></td>
+          <td><span class="code">10.10.104.11</span></td>
+          <td>10.10.104.1</td>
+          <td>Authoritative DNS Resolver (8 A-Records for NOC, BDIX, GGC, Cloud, DHCP, Syslog)</td>
+          <td><font color="#15803d"><b>ONLINE</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Central-DHCP-SRV</b></td>
+          <td><span class="code">10.10.104.12</span></td>
+          <td>10.10.104.1</td>
+          <td>Central DHCP Server serving 18 Pools across HQ VLANs, 7 POPs &amp; 7 /24 Sub-Branches</td>
+          <td><font color="#15803d"><b>ONLINE</b></font></td>
+        </tr>
+        <tr>
+          <td><b>Syslog-TFTP-SRV</b></td>
+          <td><span class="code">10.10.104.13</span></td>
+          <td>10.10.104.1</td>
+          <td>Network Configuration Archive &amp; Telemetry Logging Collector</td>
+          <td><font color="#15803d"><b>ONLINE</b></font></td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>DC-Core-SW1</b></td>
+          <td><span class="code">10.10.104.2</span></td>
+          <td>10.10.104.1</td>
+          <td>Data Center VLAN 100 Distribution Switch &bull; Sticky Port Security (Max 3 MACs, Restrict)</td>
+          <td><font color="#15803d"><b>TRUNK/SEC</b></font></td>
+        </tr>
+        <tr>
+          <td><b>Edge-ISP-R5</b></td>
+          <td><span class="code">203.0.113.1</span></td>
+          <td>Default -&gt; 203.0.113.2</td>
+          <td>Border IIG Gateway &bull; PAT / NAT Overload translating <span class="code">10.10.0.0/16</span></td>
+          <td><font color="#15803d"><b>OVERLOAD</b></font></td>
+        </tr>
+      </table>
+
+      <!-- Section 2: Divisional POPs & Sub-Branches -->
+      <h2>2. Divisional Backbone, Sub-Branches (/24) &amp; Last-Mile CPE Rollout</h2>
+      <table width="100%" border="1" bordercolor="#cbd5e1" cellpadding="6" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+        <tr bgcolor="#e2e8f0" style="color: #0f294a;">
+          <th>Division / Region</th>
+          <th>POP Router</th>
+          <th>Routing Protocol</th>
+          <th>POP Subnet &amp; GW</th>
+          <th>Sub-Branch (/24) &amp; Client Wi-Fi CPE</th>
+        </tr>
+        <tr>
+          <td><b>Banani Corporate HQ</b></td>
+          <td>HQ-R2 (RID 2.2.2.2)</td>
+          <td><b>OSPF Area 0</b> (802.1Q)</td>
+          <td>V10: .0.0/21, V20: .96.0/22</td>
+          <td>V30 Guest (.100.0/22) + GUEST-ISOLATION ACL + Wi-Fi .100.2</td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Div 1: Dhaka Uttara</b></td>
+          <td>Dhaka-Uttara-R3</td>
+          <td><b>RIPv2</b> (Bellman-Ford)</td>
+          <td>10.10.16.0/20 (GW .16.1)</td>
+          <td>Gazipur Ind.: <span class="code">10.10.80.0/24</span> &bull; CPE Wi-Fi .80.3</td>
+        </tr>
+        <tr>
+          <td><b>Div 2: Chattogram</b></td>
+          <td>Chattogram-R4</td>
+          <td><b>EIGRP AS 100</b> (DUAL)</td>
+          <td>10.10.32.0/20 (GW .32.1)</td>
+          <td>CTG Port Zone: <span class="code">10.10.81.0/24</span> &bull; CPE Wi-Fi .81.3</td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Div 3: Sylhet</b></td>
+          <td>Sylhet-POP-R7</td>
+          <td><b>OSPF Area 0</b> (Dijkstra)</td>
+          <td>10.10.48.0/21 (GW .48.1)</td>
+          <td>Moulvibazar: <span class="code">10.10.82.0/24</span> &bull; CPE Wi-Fi .82.3</td>
+        </tr>
+        <tr>
+          <td><b>Div 4: Rajshahi</b></td>
+          <td>Rajshahi-POP-R8</td>
+          <td><b>OSPF Area 0</b> (Dijkstra)</td>
+          <td>10.10.56.0/21 (GW .56.1)</td>
+          <td>Bogura SME: <span class="code">10.10.83.0/24</span> &bull; CPE Wi-Fi .83.3</td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Div 5: Khulna</b></td>
+          <td>Khulna-POP-R9</td>
+          <td><b>EIGRP AS 100</b> (DUAL)</td>
+          <td>10.10.64.0/21 (GW .64.1)</td>
+          <td>Jashore IT Park: <span class="code">10.10.84.0/24</span> &bull; CPE Wi-Fi .84.3</td>
+        </tr>
+        <tr>
+          <td><b>Div 6: Barishal</b></td>
+          <td>Barishal-POP-R10</td>
+          <td><b>EIGRP AS 100</b> (DUAL)</td>
+          <td>10.10.72.0/22 (GW .72.1)</td>
+          <td>Payra Port Zone: <span class="code">10.10.85.0/24</span> &bull; CPE Wi-Fi .85.3</td>
+        </tr>
+        <tr bgcolor="#f8fafc">
+          <td><b>Div 7: Rangpur</b></td>
+          <td>Rangpur-POP-R11</td>
+          <td><b>RIPv2</b> (Bellman-Ford)</td>
+          <td>10.10.76.0/22 (GW .76.1)</td>
+          <td>Dinajpur IT Hub: <span class="code">10.10.86.0/24</span> &bull; CPE Wi-Fi .86.3</td>
+        </tr>
+      </table>
+
+      <!-- Section 3: Backbone Links & Failover + VLAN Security -->
+      <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin-top: 8px;">
+        <tr>
+          <td width="58%" valign="top" style="padding-right: 10px;">
+            <h2>3. Inter-Router Transit Links &amp; Failover</h2>
+            <table width="100%" border="1" bordercolor="#cbd5e1" cellpadding="5" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#e2e8f0" style="color: #0f294a;">
+                <th>Link</th><th>Endpoints</th><th>/30 Subnet</th><th>Protocol / Policy</th>
+              </tr>
+              <tr><td><b>L1</b></td><td>Core G0/1 &lt;-&gt; HQ G0/0</td><td>.250.0/30</td><td>OSPF Area 0</td></tr>
+              <tr bgcolor="#f8fafc"><td><b>L2</b></td><td>Core G0/2 &lt;-&gt; Uttara G0/0</td><td>.250.4/30</td><td>RIPv2</td></tr>
+              <tr><td><b>L3</b></td><td>Core S0/0/0 &lt;-&gt; CTG S0/0/0</td><td>.250.8/30</td><td>EIGRP 100 (Primary)</td></tr>
+              <tr bgcolor="#f8fafc"><td><b>L4</b></td><td>Core S0/0/1 &lt;-&gt; Edge S0/0/0</td><td>.250.12/30</td><td>Static Default</td></tr>
+              <tr><td><b>L5</b></td><td>HQ S0/0/0 &lt;-&gt; CTG S0/0/1</td><td>.250.16/30</td><td><b>Floating Static AD 200</b></td></tr>
+              <tr bgcolor="#f8fafc"><td><b>L6-7</b></td><td>HQ &lt;-&gt; Sylhet / Rajshahi</td><td>.250.20, .24</td><td>OSPF Area 0</td></tr>
+              <tr><td><b>L8-10</b></td><td>Uttara&lt;-&gt;Rng / CTG&lt;-&gt;Khl&lt;-&gt;Bar</td><td>.250.28, .32, .36</td><td>RIPv2 / EIGRP 100</td></tr>
+            </table>
+          </td>
+          <td width="42%" valign="top">
+            <h2>4. HQ VLANs &amp; Switch Port Security</h2>
+            <table width="100%" border="1" bordercolor="#cbd5e1" cellpadding="5" cellspacing="0" bgcolor="#ffffff" style="border-collapse: collapse;">
+              <tr bgcolor="#e2e8f0" style="color: #0f294a;">
+                <th>VLAN</th><th>Subnet / GW</th><th>Security Mode</th>
+              </tr>
+              <tr><td><b>10 Admin</b></td><td>10.10.0.0/21 (.1)</td><td>Sticky Max 2 (Shutdown)</td></tr>
+              <tr bgcolor="#f8fafc"><td><b>20 NOC</b></td><td>10.10.96.0/22 (.1)</td><td>Sticky Max 2 (Shutdown)</td></tr>
+              <tr><td><b>30 Guest</b></td><td>10.10.100.0/22 (.1)</td><td><b>GUEST-ISOLATION ACL</b></td></tr>
+              <tr bgcolor="#f8fafc"><td><b>POP / Sub</b></td><td>10.10.16..86 (.1)</td><td>Sticky Max 4 (Restrict)</td></tr>
+            </table>
+            <table width="100%" border="1" bordercolor="#cbd5e1" cellpadding="6" cellspacing="0" bgcolor="#fffbeb" style="border-collapse: collapse; margin-top: 8px;">
+              <tr>
+                <td style="font-size: 11px; color: #78350f;">
+                  <b>Failover Drill:</b> Shut <span class="code">Core-R1 Serial0/0/0</span> to trigger automatic reroute across Backup <span class="code">Link 5 (AD 200)</span> between Banani HQ and Chattogram.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Corporate Footer -->
+      <table width="100%" border="0" cellpadding="8" cellspacing="0" style="margin-top: 12px; border-top: 1px solid #cbd5e1;">
+        <tr>
+          <td style="font-size: 11px; color: #64748b;" align="center">
+            SkyNet Communications Ltd. &bull; Network Engineering Team: Ali Jahan Riashad (242-15-846) | Arafat Islam (242-15-388) | Lauhe Mafuj Udoy (242-15-395)
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
