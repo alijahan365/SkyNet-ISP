@@ -1,0 +1,9 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Cisco Packet Tracer temporary backups
+packet-tracer/*.bak
+packet-tracer/~*
