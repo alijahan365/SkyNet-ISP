@@ -1,7 +1,7 @@
 # National Core, Multi-Protocol Routing, Redistribution & Failover
 
 > **Owner (Member 1 — Team Lead):** Ali Jahan Riashad (`242-15-846`) — [@alijahan365](https://github.com/alijahan365)  
-> **Scope:** `Core-R1`, `HQ-R2` (base routing/ROAS), all 7 Regional POP Routers (`Dhaka-Uttara-R3` .. `Rangpur-POP-R11`), Two-Way Redistribution & `Link 5 AD-200` Failover *(NAT/PAT and ACLs live separately in Member 2's track)*.
+> **Scope:** `Core-R1`, `HQ-R2` (base routing/ROAS), all 7 Regional POP Routers (`Dhaka-Uttara-R3` .. `Rangpur-POP-R11`), Two-Way Redistribution, `Link 5 AD-200` Failover & National NOC Web Portal UI (`packet-tracer/http-server/index.html`) *(NAT/PAT and ACLs live separately in Member 2's track)*.
 
 ---
 
