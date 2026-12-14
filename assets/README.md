@@ -18,10 +18,11 @@
 
 ---
 
-## Topology Visuals Included in `assets/`
+## Project Report & Topology Visuals Included in `assets/`
 
 | File | Description |
 | :--- | :--- |
+| [`Project Report .pdf`](Project%20Report%20.pdf) | Official **CSE 322 Computer Networks Project Report** (`PDF`) |
 | [`skynet-isp-final-topology.png`](skynet-isp-final-topology.png) | Complete `77`-device 3-tier enterprise Cisco Packet Tracer topology (`04_Final_SkyNet_ISP_Complete.pkt`) |
 | [`skynet-core-routing-topology.png`](skynet-core-routing-topology.png) | National Core, Banani HQ & 7 Divisional POP backbone routing diagram (`01_Ali_Jahan_Core_and_Routing.pkt`) |
 

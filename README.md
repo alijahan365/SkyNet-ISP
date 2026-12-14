@@ -10,6 +10,7 @@
 [![Scale](https://img.shields.io/badge/Topology-77%20Devices%20%7C%2023%20Zones-7c3aed?style=flat-square)](packet-tracer/BUILD_GUIDE.md)
 [![Live Portal](https://img.shields.io/badge/Live%20Web%20Preview-NOC%20Dashboard-0f766e?style=flat-square)](https://htmlpreview.github.io/?https://github.com/alijahan365/SkyNet-ISP/blob/main/packet-tracer/http-server/index.html)
 [![Presentation](https://img.shields.io/badge/Presentation-Canva%20Slides-6366f1?style=flat-square)](https://canva.link/gwvi60kwkujl190)
+[![Project Report](https://img.shields.io/badge/Project%20Report-PDF-dc2626?style=flat-square)](assets/Project%20Report%20.pdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-d97706?style=flat-square)](LICENSE)
 
 *A commercial Bangladeshi ISP backbone simulation (**Link3 / Amber IT** architecture) spanning **3 hierarchical tiers**: Dhaka Motijheel National Core, Banani HQ & Edge IIG → all **7 Divisional Regional POPs** → **7 `/24` Sub-Branches with Last-Mile Client Wi-Fi CPEs**, featuring `OSPF Area 0`, `EIGRP AS 100`, `RIPv2`, Two-Way Route Redistribution, Edge `PAT`, `18`-Pool Central DHCP Relay, Authoritative DNS, Extended ACLs, and `AD-200` Failover.*
@@ -28,6 +29,7 @@
 | **Course Instructor** | **Mr. Jamilul Huq Jami**, Lecturer, Department of Computer Science and Engineering |
 | **Network Scale** | `11` Routers (`2911`) &bull; `20` Switches (`2960-24TT`) &bull; `7` Servers (`Server-PT`) &bull; `8` Wi-Fi CPEs &bull; `31` PCs &amp; Laptops |
 | **Presentation Slides** | [**Open Canva Presentation Slides**](https://canva.link/gwvi60kwkujl190) ([`assets/README.md`](assets/README.md)) |
+| **Project Report (`PDF`)** | [**View / Download CSE 322 Project Report**](assets/Project%20Report%20.pdf) ([`assets/Project Report .pdf`](assets/Project%20Report%20.pdf)) |
 | **Repository** | [github.com/alijahan365/SkyNet-ISP](https://github.com/alijahan365/SkyNet-ISP) |
 
 ---
@@ -39,6 +41,7 @@
 | Preview Resource | Packet Tracer Host / Address | Action |
 | :--- | :--- | :--- |
 | **Project Presentation Slides (Canva)** | `CSE 322` Slide Deck ([`assets/`](assets/README.md)) | [**Open Presentation Slides**](https://canva.link/gwvi60kwkujl190) |
+| **Project Report (`PDF`)** | Final CSE 322 Report ([`assets/`](assets/README.md)) | [**View / Download PDF**](assets/Project%20Report%20.pdf) |
 | **Full-Resolution Final Topology Map** (`2544 × 1668`) | `04_Final_SkyNet_ISP_Complete.pkt` Canvas | [Open Fullscreen Topology Image](https://raw.githubusercontent.com/alijahan365/SkyNet-ISP/main/assets/skynet-isp-final-topology.png) |
 | **National NOC Operations Dashboard** | `NOC-Web-SRV` (`http://noc.skynet.isp`) | [Launch Live Web Preview](https://htmlpreview.github.io/?https://github.com/alijahan365/SkyNet-ISP/blob/main/packet-tracer/http-server/index.html) |
 | **BDIX Exchange Peering Portal** | `BDIX-Cache-SRV` (`http://bdix.skynet.isp`) | [Launch Live Web Preview](https://htmlpreview.github.io/?https://github.com/alijahan365/SkyNet-ISP/blob/main/packet-tracer/http-server/bdix-cache.html) |
